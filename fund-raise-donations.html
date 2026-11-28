@@ -39,13 +39,13 @@
     .btn-donate { display:flex; align-items:center; justify-content:center; height:56px; width:100%; background:var(--lime); color:var(--brand-100); font-family:var(--font-ui); font-weight:900; font-size:20px; line-height:26px; text-transform:uppercase; text-decoration:none; }
 
     .don-list { display:grid; grid-template-columns:1fr; border-top:0.5px solid var(--brand-80); }
-    .don-card { display:flex; gap:var(--gap-12); align-items:center; padding:var(--gap-32); border-bottom:0.5px solid var(--brand-80); }
+    .don-card { display:flex; gap:var(--gap-12); align-items:center; padding:var(--gap-32); border-bottom:0.5px solid var(--brand-80); min-width:0; }
     .don-info { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:var(--gap-4); }
-    .don-name-row { display:flex; gap:var(--gap-8); align-items:center; }
-    .don-name { font-family:var(--font-ui); font-weight:500; font-size:17px; line-height:22px; color:var(--brand-10); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .don-name-row { display:flex; gap:var(--gap-8); align-items:center; min-width:0; }
+    .don-name { font-family:var(--font-ui); font-weight:500; font-size:17px; line-height:22px; color:var(--brand-10); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; min-width:0; }
     .don-new { background:rgba(252,76,2,0.15); color:var(--strava); border-radius:var(--radius-72); padding:2px var(--gap-8); font-family:var(--font-body); font-weight:300; font-size:11px; line-height:14px; white-space:nowrap; flex-shrink:0; }
     .don-date { font-family:var(--font-body); font-weight:300; font-size:14px; line-height:18px; color:var(--brand-60); }
-    .don-amount { font-family:var(--font-ui); font-weight:700; font-size:22px; line-height:26px; color:var(--brand-00); white-space:nowrap; }
+    .don-amount { font-family:var(--font-ui); font-weight:700; font-size:22px; line-height:26px; color:var(--brand-00); white-space:nowrap; flex-shrink:0; }
 
     @keyframes don-in { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
     .don-card.enter { animation:don-in 0.4s ease; }

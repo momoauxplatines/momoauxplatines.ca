@@ -75,6 +75,8 @@
       background: var(--brand-105); border: 0.5px solid var(--brand-80);
       border-radius: 0; padding: var(--gap-16); min-width: 0;
     }
+    a.stat-badge { text-decoration: none; color: inherit; cursor: pointer; transition: background-color 0.15s ease; }
+    a.stat-badge:hover { background: var(--brand-100); }
     .stat-value { gap: var(--gap-8); }
     .stat-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; font-family: var(--font-body); }
     .fig-num { font-weight: 700; font-size: 18px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
@@ -155,16 +157,16 @@
       </div>
       <div class="fr-badges">
         <div class="fr-gauges">
-          <div class="stat-badge" data-badge="km">
+          <a class="stat-badge" data-badge="km" href="/jecours-tudonnes-onaide/runs" aria-label="Voir les courses / See the runs">
             <div class="stat-label"><span class="stat-num" id="km-num">0</span>&nbsp;<span data-en="km run" data-fr="kms courus">kms courus</span></div>
             <div class="stat-bar"><div class="stat-fill" id="km-fill"></div></div>
             <div class="stat-scale"><span>0</span><span id="km-goal">500</span></div>
-          </div>
-          <div class="stat-badge" data-badge="don">
+          </a>
+          <a class="stat-badge" data-badge="don" href="/jecours-tudonnes-onaide/donations" aria-label="Voir les dons / See the donations">
             <div class="stat-label"><span class="stat-num" id="don-num">0</span>$&nbsp;<span data-en="raised" data-fr="de dons amassés">de dons amassés</span></div>
             <div class="stat-bar"><div class="stat-fill" id="don-fill"></div></div>
             <div class="stat-scale"><span>0</span><span id="don-goal">5,000</span></div>
-          </div>
+          </a>
         </div>
         <div class="fr-stats">
           <div class="stat-badge stat-value">
