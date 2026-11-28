@@ -40,6 +40,8 @@
 
     .run-list { display:grid; grid-template-columns:1fr; border-top:0.5px solid var(--brand-80); }
     .run-card { border-bottom:0.5px solid var(--brand-80); display:flex; flex-direction:column; gap:var(--gap-8); overflow:hidden; background:var(--bg); padding:var(--gap-16); }
+    a.run-card { text-decoration:none; color:inherit; cursor:pointer; transition:background-color 0.15s ease; }
+    a.run-card:hover { background:var(--brand-100); }
     .run-top { display:flex; align-items:center; }
     .run-map { width:80px; height:80px; flex-shrink:0; }
     .run-map svg { width:100%; height:100%; display:block; }
@@ -163,8 +165,10 @@
       const pace = fmtPace(Number(r.pace_s_per_km)||0);
       const dist = (Number(r.distance_km)||0).toFixed(1).replace('.',',');
       const map = mapSvg(r.polyline);
-      const card = document.createElement('article');
+      const href = r.id ? `https://www.strava.com/activities/${r.id}` : '';
+      const card = document.createElement(href ? 'a' : 'article');
       card.className='run-card';
+      if (href) { card.href = href; card.target = '_blank'; card.rel = 'noopener'; }
       card.innerHTML = `
         <div class="run-top">
           <div class="run-map">${map || ''}</div>
