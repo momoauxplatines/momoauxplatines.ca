@@ -101,9 +101,10 @@
 
   let STRAVA = null;
   function fmtInt(n){ return Math.round(n).toLocaleString('fr-CA').replace(/ /g,' '); }
+  function fmtKm(n){ return (Math.floor(n*10)/10).toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/\s/g,' '); }
   function renderHead(){
     const head = document.getElementById('fr-head');
-    const km = STRAVA && typeof STRAVA.total_km === 'number' ? fmtInt(STRAVA.total_km) : '—';
+    const km = STRAVA && typeof STRAVA.total_km === 'number' ? fmtKm(STRAVA.total_km) : '—';
     head.textContent = currentLang === 'fr' ? `${km} / ${KM_GOAL} km parcourus` : `${km} / ${KM_GOAL} km ran so far`;
   }
 
@@ -179,7 +180,7 @@
             <div class="run-stat"><div class="val"><span class="num">${pace.num}</span><span class="unit">${pace.unit}</span></div><p class="lbl">Allure</p></div>
           </div>
           <div class="run-footer">
-            <span class="run-badge">Course ${m.n} · ${fmtInt(m.cum)} / ${KM_GOAL} km</span>
+            <span class="run-badge">Course ${m.n} · ${fmtKm(m.cum)} / ${KM_GOAL} km</span>
             <span class="run-powered">Powered by <b>Strava</b></span>
           </div>
         </div>`;

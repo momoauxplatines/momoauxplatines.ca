@@ -226,6 +226,8 @@
   logoToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLang(); } });
 
   function fmtInt(n) { return Math.round(n).toLocaleString('fr-CA').replace(/ /g, ' '); }
+  // km : 1 décimale, tronquée (jamais arrondie vers le haut → pas de « 500 » avant d'y être)
+  function fmtKm(n) { return (Math.floor(n * 10) / 10).toLocaleString('fr-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace(/\s/g, ' '); }
 
   // ── Carrousel de vidéos d'intro, éditable depuis l'admin via /api/copy ──
   // Le registre fundraise.videos.registry est ordonné du plus récent au plus ancien.
@@ -290,7 +292,7 @@
   if (badges.don.goalEl) badges.don.goalEl.textContent = fmtInt(DOLLAR_GOAL);
 
   function paint(b, val) {
-    b.num.textContent = fmtInt(val);
+    b.num.textContent = b === badges.km ? fmtKm(val) : fmtInt(val);
     b.fill.style.width = (b.goal ? Math.min(100, Math.max(0, val / b.goal * 100)) : 0) + '%';
   }
   function animateBadge(b) {
